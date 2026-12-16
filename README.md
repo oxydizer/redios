@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/Boot-UEFI-303640?style=flat-square&amp;labelColor=0B0E12" alt="Boot: UEFI" />
   <img src="https://img.shields.io/badge/Init-Redinit-ED233E?style=flat-square&amp;labelColor=0B0E12" alt="Init: Redinit" />
   <img src="https://img.shields.io/badge/Storage-ZFS-303640?style=flat-square&amp;labelColor=0B0E12" alt="Storage: ZFS" />
+  <a href="#license"><img src="https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-303640?style=flat-square&amp;labelColor=0B0E12" alt="MIT or Apache 2.0" /></a>
   <br /><br />
   <a href="#desktop"><b>Desktop</b></a> &nbsp;·&nbsp;
   <a href="#installation"><b>Install</b></a> &nbsp;·&nbsp;
@@ -179,6 +180,12 @@ gentoo-run -- vi
 | List your session services | `redictl --user list` |
 | Read the last 20 login service messages | `sudo redictl logs logind -n 20` |
 | Check ZFS pool health | `sudo zpool status` |
+
+## License
+
+You may use original RediOS code and documentation in this repository under either the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option.
+
+Third-party software distributed with RediOS retains its own licenses.
 
 ---
 
