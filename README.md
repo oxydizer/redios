@@ -1,8 +1,7 @@
 <a name="top"></a>
 <div align="center">
   <h1>RediOS</h1>
-  <h3>Gentoo Linux with RediWM</h3>
-  <p>Run Gentoo, Arch and Debian apps on one Wayland desktop.</p>
+  <h3>Run Gentoo, Arch and Debian apps on one Wayland desktop.</h3>
   <a href="https://redios.org/"><img src="https://img.shields.io/badge/Explore_RediOS-ED233E?style=for-the-badge&amp;logo=linux&amp;logoColor=white" alt="Explore RediOS" /></a>
   <a href="https://rediwm.redios.org/"><img src="https://img.shields.io/badge/Desktop_demo-303640?style=for-the-badge" alt="RediWM desktop demo" /></a>
   <a href="https://github.com/oxydizer/rediwm"><img src="https://img.shields.io/badge/RediWM_source-303640?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="RediWM source code" /></a>
@@ -26,7 +25,25 @@
 
 **RediOS** is a Gentoo-based Linux distribution for desktop PCs and laptops. Try it from a live USB, then use the graphical installer to install a prebuilt system. You can install Gentoo apps from Control Panel or with a command as short as `sudo rediman install firefox`.
 
-Each system update boots once from a separate ZFS dataset. Try your usual apps before you decide whether to keep it. If you roll back, your home directory and installed apps stay in place.
+| Component | Language | Purpose | Lines of code |
+|:----------|:---------|:--------|--------------:|
+| **Redinit** | Zig, C | Init system and service manager | 22,477 |
+| **RediWM** | Zig, C | Wayland compositor, desktop shell and native applications | 451,473 |
+| **Rediman** | Rust | Binary package management | 17,883 |
+| **Graphical installer** | QML, C++, Rust | Installation, partitioning and system configuration | 8,783 |
+| **CLI installer** | Rust | Command-line installation, partitioning and system configuration | 25,330 |
+| **Control Panel** | Zig | Graphical system and package management | 2,163 |
+| **Update system** | Rust | Transactional ZFS updates and automatic rollback | 7,748 |
+| **OS tooling** | Shell, Python | Image building, kernel and driver packaging, and runtime system helpers | — |
+
+## System design
+
+- **Gentoo foundation** — prebuilt binary packages with Portage and emerge available for customisation.
+- **Transactional updates** — boot into a new system image, confirm it or automatically roll back.
+- **Multi-distribution applications** — run Gentoo, Arch, AUR and Debian applications on the same desktop.
+- **Independent updates** — update or roll back the operating system without reverting installed applications or personal files.
+- **ZFS storage** — separate datasets for the operating system, application environments and home directories.
+- **Four workspace modes** — classic floating, tiling, scrolling and zoomable canvas.
 
 > **Project status** · This repository is the RediOS project overview. RediOS source code is coming soon. [RediWM is already open source.](https://github.com/oxydizer/rediwm)
 
@@ -50,7 +67,7 @@ You'll need a **UEFI PC with an x86-64-v3 processor** and a RediOS live USB. Bac
 3. Choose **Install alongside** if you have at least **13 GB of unallocated space**. The installer won't shrink an existing partition. **Erase entire disk deletes everything on the selected drive.**
 4. Create your account, review the disk layout and install.
 
-**ZFS encryption is on by default.** Your initial account password unlocks your data at boot. Changing your login password later leaves the ZFS passphrase unchanged.
+**LUKS2 encryption is on by default.** Your initial account password unlocks your data at boot. 
 
 <details>
 <summary><b>Hardware support and extra firmware</b></summary>
