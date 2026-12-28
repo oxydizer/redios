@@ -1,0 +1,36 @@
+[package]
+name = "rediman"
+version = "0.1.0"
+edition = "2024"
+description = "Manage verified binary packages on Gentoo and RediOS"
+
+[features]
+catalyst = []
+phase-review = []
+portage-bridge = []
+
+[dependencies]
+anyhow = "1"
+blake2 = "0.10"
+clap = { version = "4.5", features = ["derive"] }
+hex = "0.4"
+libc = "0.2"
+md-5 = "0.10"
+regex = "1"
+ring = "0.17"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+resolvo = "0.12.2"
+rustix = { version = "1.1", features = ["fs", "process", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.11"
+shlex = "2"
+tar = "0.4"
+tempfile = "3"
+toml = "1"
+xz2 = "0.1"
+zstd = "0.13"
+
+[workspace]
+resolver = "3"

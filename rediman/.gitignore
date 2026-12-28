@@ -1,0 +1,4 @@
+/target/
+/rediman.lock
+__pycache__/
+*.pyc
